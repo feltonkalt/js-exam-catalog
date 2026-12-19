@@ -1,7 +1,7 @@
 
 const Products = [
     { name: "Видеокамера", code: "V-233", category: "Съемка", have: 4, description: "Записывает видео на карту памяти" },
-    { name: "Штатив", code: "V-2345", category: " Съемка", have: 8, description: "Служит опорой для видеокамеры" },
+    { name: "Штатив", code: "V-2345", category: "Съемка", have: 8, description: "Служит опорой для видеокамеры" },
     { name: "Стол", code: "A-231", category: "Разное", have: 5, description: "Обычный письменный рабочий стол" },
     { name: "Монитор", code: "P-123", category: "Компьютер", have: 0, description: "Монитор для пк", },
     { name: "Системный блок", code: "P-435", category: "Компьютер", have: 6, description: "Системный блок для пк" },
@@ -29,10 +29,11 @@ renderItems();
 
 
 function renderItems() {
+    const selectCategoryVal = +selectCategory.value;
     cardsUl.innerHTML = '';
 
 
-    const ProductsFiltered = Products.filter((product) => {
+    let ProductsFiltered = Products.filter((product) => {
         if (checkOnlyHave.checked) {
             if (product.have <= 0) {
                 return false;
@@ -47,7 +48,24 @@ function renderItems() {
     });
 
     ProductsFiltered = ProductsFiltered.filter((product) =>{
-
+        if(selectCategoryVal !== '0'){
+            if(selectCategoryVal == '1'){
+                return product.category === "Съемка";
+            }
+            if(selectCategoryVal == '2'){
+                return product.category === "Разное";
+                console.log(product.category)
+            }
+            if(selectCategoryVal == '3'){
+                return product.category === "Компьютер";
+            }
+            else{
+                return product;
+            }
+        }
+        else{
+            return product;
+        }
     });
 
     ProductsFiltered.forEach(product => {
