@@ -6,3 +6,16 @@ const Products = [
     {name: "Монитор", code: "P-123", category: "Компьютер" , have: 0 , description: "Монитор для пк",},
     {name: "Системный блок" , code: "P-435", category: "Компьютер" , have: 6, description: "Системный блок для пк"},
 ]
+
+const selectCategory = document.getElementById('CategorySelect');
+const checkOnlyHave = document.getElementById('CheckOnlyHave');
+
+const cardsUl = document.getElementById('CardsUl');
+
+const inputSearch = document.getElementById('InputSearch');
+const inputSearchBtn = document.getElementById('InputSearchBtn');
+
+const descrp = document.getElementById('Descrp');
+
+
+
