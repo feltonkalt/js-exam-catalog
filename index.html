@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="index.css">
+    <script src="index.js" defer></script>
+</head>
+<body>
+    <h1>Каталог оборудования</h1>
+    <section class="CardsFilter">
+        <div class="filterCategory">
+            <div class="Category">
+                <label for="CategorySelect"></label>
+                <div class="Select" id="CategorySelect">
+                    <option value="0">Съемка</option>
+                    <option value="1">Разное</option>
+                    <option value="2">Компьютер</option>
+                </div>
+                <div class="CheckOnlyHaveDiv">
+                    <label for="CheckOnlyHave">Только в наличии</label>
+                    <input type="checkbox" id="CheckOnlyHave">
+                </div>
+            </div>
+            <ul id="Cards">
+    
+            </ul>
+    </section>
+        <section class="Search">
+            <div class="SearchInCodeDiv">
+                <p>Поиск по инвентарному коду</p>
+                <div class="DivForCmpSearch">
+                    <label for="InputSearch">Код</label>
+                    <input type="text" id="InputSearch">
+                    <button id="InputSearchBtn"></button>
+                </div>
+            </div>
+        </div>
+        <div class="Descrp">
+            
+        </div>
+        </section>
+</body>
+</html>
