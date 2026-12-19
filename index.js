@@ -19,3 +19,32 @@ const descrp = document.getElementById('Descrp');
 
 
 
+function renderItems(){
+    const ProductsFiltered = Products.filter((product) =>{
+
+    });
+
+    ProductsFiltered.forEach(product => {
+
+        const Item = document.createElement('div');
+        Item.className = 'Item';
+
+        const NameProduct = document.createElement('h3');
+        NameProduct.className = 'NameProduct';
+        NameProduct.textContent = product.name;
+
+        const CodeProduct = document.createElement('p');
+        CodeProduct.className = 'CodeProduct';
+        CodeProduct.textContent = product.code;
+
+        const CategoryProducrt = document.createElement('p');
+        CategoryProducrt.className = 'CategoryProducrt';
+        CategoryProducrt.textContent = product.category;
+
+        const InHave = document.createElement('p');
+        InHave.className = 'InHave';
+        InHave.textContent = product.have;
+        
+    });
+
+}
