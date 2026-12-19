@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -8,40 +9,48 @@
     <link rel="stylesheet" href="index.css">
     <script src="index.js" defer></script>
 </head>
+
 <body>
     <h1>Каталог оборудования</h1>
     <section class="CardsFilter">
         <div class="filterCategory">
             <div class="Category">
                 <p>Выберите категорию</p>
-                    <select id="CategorySelect">
-                        <option value="0">Все</option>
-                        <option value="1">Съемка</option>
-                        <option value="2">Разное</option>
-                        <option value="3">Компьютер</option>
-                    </select>
+                <select id="CategorySelect">
+                    <option value="0">Все</option>
+                    <option value="1">Съемка</option>
+                    <option value="2">Разное</option>
+                    <option value="3">Компьютер</option>
+                </select>
                 <div class="CheckOnlyHaveDiv">
                     <label for="CheckOnlyHave">Только в наличии</label>
                     <input type="checkbox" id="CheckOnlyHave">
                 </div>
             </div>
-            <ul id="CardsUl">
-    
-            </ul>
+            <div class="divForCardAndName">
+                <ul id="CardsUl">
+
+                </ul>
+                <button id="ShowName">Показать названия</button>
+                <ul id="ShowNAmesFiled">
+                    
+                </ul>
+            </div>
     </section>
-        <section class="Search">
-            <div class="SearchInCodeDiv">
-                <p>Поиск по инвентарному коду</p>
-                <div class="DivForCmpSearch">
-                    <label for="InputSearch">Код</label>
-                    <input type="text" id="InputSearch">
-                    <button id="InputSearchBtn"> Найти</button>
-                </div>
+    <section class="Search">
+        <div class="SearchInCodeDiv">
+            <p>Поиск по инвентарному коду</p>
+            <div class="DivForCmpSearch">
+                <label for="InputSearch">Код</label>
+                <input type="text" id="InputSearch">
+                <button id="InputSearchBtn"> Найти</button>
             </div>
         </div>
-        <div class="Descrp">
-            
         </div>
-        </section>
+        <div class="Descrp">
+
+        </div>
+    </section>
 </body>
+
 </html>

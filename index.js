@@ -15,6 +15,9 @@ const cardsUl = document.getElementById('CardsUl');
 const inputSearch = document.getElementById('InputSearch');
 const inputSearchBtn = document.getElementById('InputSearchBtn');
 
+const ShowNameBtn = document.getElementById('ShowName');
+const ShowNAmesFiled = document.getElementById('ShowNAmesFiled');
+
 const descrp = document.getElementById('Descrp');
 
 selectCategory.addEventListener('change', () => {
@@ -23,7 +26,8 @@ selectCategory.addEventListener('change', () => {
 checkOnlyHave.addEventListener('change', () => {
     renderItems();
 
-})
+});
+
 
 renderItems();
 
@@ -47,25 +51,25 @@ function renderItems() {
         }
     });
 
-    ProductsFiltered = ProductsFiltered.filter((product) =>{
-        if(selectCategoryVal !== '0'){
-            if(selectCategoryVal == '1'){
+    ProductsFiltered = ProductsFiltered.filter((product) => {
+        if (selectCategoryVal !== '0') {
+            if (selectCategoryVal == '1') {
                 return product.category === "Съемка";
             }
-            if(selectCategoryVal == '2'){
+            if (selectCategoryVal == '2') {
                 return product.category === "Разное";
-                console.log(product.category)
             }
-            if(selectCategoryVal == '3'){
+            if (selectCategoryVal == '3') {
                 return product.category === "Компьютер";
             }
-            else{
+            else {
                 return product;
             }
         }
-        else{
+        else {
             return product;
         }
+
     });
 
     ProductsFiltered.forEach(product => {
@@ -87,10 +91,40 @@ function renderItems() {
 
         const InHave = document.createElement('p');
         InHave.className = 'InHave';
-        InHave.textContent = product.have;
+        InHave.textContent = 'В наличии';
 
-        Item.append(NameProduct, CodeProduct, CategoryProducrt, InHave);
+        const NoHave = document.createElement('p')
+        NoHave.textContent = 'Нет в наличии';
+        InHave.className = 'InHave';
+
+        if (product.have > 0) {
+            Item.append(NameProduct, CodeProduct, CategoryProducrt, InHave);
+        }
+        else {
+            Item.append(NameProduct, CodeProduct, CategoryProducrt, NoHave);
+        }
         cardsUl.append(Item);
     });
 
+    ShowNameBtn.addEventListener('click', () => {
+        renderNames();
+    });
+
+    function renderNames() {
+        ProductsFiltered.forEach(product => {
+            const Item = document.createElement('div');
+
+            const Name = document.createElement('p');
+            Name.textContent = product.name;
+
+            const Descrp = document.createElement('p');
+            Descrp.textContent = product.description;
+
+            Item.append(Name, Descrp);
+            ShowNAmesFiled.append(Item);
+        });
+    }
+
 }
+
+
