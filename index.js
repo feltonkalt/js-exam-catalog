@@ -19,6 +19,10 @@ const ShowNameBtn = document.getElementById('ShowName');
 const ShowNAmesFiled = document.getElementById('ShowNAmesFiled');
 
 const descrp = document.getElementById('Descrp');
+const Descrpd = document.getElementById('Descrpd');
+
+const InputSearch = document.getElementById('InputSearch');
+const InputSearchBtn = document.getElementById('InputSearchBtn');
 
 selectCategory.addEventListener('change', () => {
     renderItems();
@@ -28,10 +32,28 @@ checkOnlyHave.addEventListener('change', () => {
 
 });
 
+InputSearchBtn.addEventListener('click', () => {
+    renderSearch();
+})
+
 
 renderItems();
 
 
+function renderSearch() {
+
+    const found = Products.find((product) => {
+        inputSearchV = inputSearch.value.trim();
+        return product.code == inputSearchV;
+    });
+    if (found == undefined) {
+        descrp.innerHTML = 'Товар не найден';
+    }
+    else{
+        descrp.innerHTML = `${found.name}`;
+        Descrpd.innerHTML = found.description;
+    }
+}
 function renderItems() {
     const selectCategoryVal = +selectCategory.value;
     cardsUl.innerHTML = '';
