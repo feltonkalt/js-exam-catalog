@@ -133,18 +133,12 @@ function renderItems() {
     });
 
     function renderNames() {
-        ProductsFiltered.forEach(product => {
-            const Item = document.createElement('div');
-
-            const Name = document.createElement('p');
-            Name.textContent = product.name;
-
-            const Descrp = document.createElement('p');
-            Descrp.textContent = product.description;
-
-            Item.append(Name, Descrp);
-            ShowNAmesFiled.append(Item);
-        });
+        const mapArray = ProductsFiltered.map((product) =>{
+            return product.name;
+        })
+        console.log(mapArray)
+        console.log(ShowNAmesFiled)
+        ShowNAmesFiled.textContent = `${mapArray.join(', ')}`;
     }
 
 }
