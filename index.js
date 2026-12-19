@@ -1,10 +1,10 @@
 
 const Products = [
-    {name: "Видеокамера", code: "V-233" , category: "Съемка" , have: 4, description:"Записывает видео на карту памяти"},
-    {name: "Штатив", code: "V-2345", category:" Съемка", have:8 , description: "Служит опорой для видеокамеры" },
-    {name:"Стол", code: "A-231" , category: "Разное" , have: 5 , description:"Обычный письменный рабочий стол"},
-    {name: "Монитор", code: "P-123", category: "Компьютер" , have: 0 , description: "Монитор для пк",},
-    {name: "Системный блок" , code: "P-435", category: "Компьютер" , have: 6, description: "Системный блок для пк"},
+    { name: "Видеокамера", code: "V-233", category: "Съемка", have: 4, description: "Записывает видео на карту памяти" },
+    { name: "Штатив", code: "V-2345", category: " Съемка", have: 8, description: "Служит опорой для видеокамеры" },
+    { name: "Стол", code: "A-231", category: "Разное", have: 5, description: "Обычный письменный рабочий стол" },
+    { name: "Монитор", code: "P-123", category: "Компьютер", have: 0, description: "Монитор для пк", },
+    { name: "Системный блок", code: "P-435", category: "Компьютер", have: 6, description: "Системный блок для пк" },
 ]
 
 const selectCategory = document.getElementById('CategorySelect');
@@ -17,10 +17,36 @@ const inputSearchBtn = document.getElementById('InputSearchBtn');
 
 const descrp = document.getElementById('Descrp');
 
+selectCategory.addEventListener('change', () => {
+    renderItems();
+});
+checkOnlyHave.addEventListener('change', () => {
+    renderItems();
+
+})
+
+renderItems();
 
 
-function renderItems(){
-    const ProductsFiltered = Products.filter((product) =>{
+function renderItems() {
+    cardsUl.innerHTML = '';
+
+
+    const ProductsFiltered = Products.filter((product) => {
+        if (checkOnlyHave.checked) {
+            if (product.have <= 0) {
+                return false;
+            }
+            else {
+                return product;
+            }
+        }
+        else {
+            return product;
+        }
+    });
+
+    ProductsFiltered = ProductsFiltered.filter((product) =>{
 
     });
 
@@ -44,7 +70,9 @@ function renderItems(){
         const InHave = document.createElement('p');
         InHave.className = 'InHave';
         InHave.textContent = product.have;
-        
+
+        Item.append(NameProduct, CodeProduct, CategoryProducrt, InHave);
+        cardsUl.append(Item);
     });
 
 }
